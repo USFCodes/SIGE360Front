@@ -1,0 +1,81 @@
+'use client';
+import { API_BASE } from '@/utils/api-base';
+
+import { createContext, useContext } from 'react';
+import useSWR, { mutate as mutateCache } from 'swr';
+
+export const AUTH_API_BASE = API_BASE;
+const API_ME = `${AUTH_API_BASE}/api/v1/auth/me`;
+const API_LOGOUT = `${AUTH_API_BASE}/api/v1/auth/logout`;
+
+export const GLOBAL_USER_KEY = 'global-auth-user';
+const WELCOME_STORAGE_KEY = 'futurese-welcome-seen';
+const GlobalAuthContext = createContext(null);
+
+async function buscarUtilizador() {
+  const response = await fetch(API_ME, {
+    credentials: 'include',
+    cache: 'no-store'
+  });
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok || data.success !== true || !data.data) {
+    const error = new Error(data.message || `Falha ao validar a sessão (HTTP ${response.status}).`);
+    error.status = response.status;
+    throw error;
+  }
+
+  return data.data;
+}
+
+export function GlobalAuthProvider({ children }) {
+  const { data, error, isLoading, isValidating, mutate } = useSWR(GLOBAL_USER_KEY, buscarUtilizador, {
+    revalidateIfStale: false,
+    revalidateOnFocus: false,
+    revalidateOnReconnect: false,
+    revalidateOnMount: true,
+    shouldRetryOnError: false,
+    dedupingInterval: 30000
+  });
+
+  const auth = {
+    userInfo: data || null,
+    loadingAuth: isLoading,
+    validatingAuth: isValidating,
+    authError: error || null,
+    setUserInfo: (userInfo) => mutate(userInfo, { revalidate: false }),
+    refreshUserInfo: () => mutate()
+  };
+
+  return <GlobalAuthContext.Provider value={auth}>{children}</GlobalAuthContext.Provider>;
+}
+
+export function useGlobalAuth() {
+  const auth = useContext(GlobalAuthContext);
+  if (!auth) {
+    throw new Error('useGlobalAuth deve ser usado dentro de GlobalAuthProvider.');
+  }
+  return auth;
+}
+
+export function clearGlobalUser() {
+  return mutateCache(GLOBAL_USER_KEY, undefined, { revalidate: false });
+}
+
+export async function logoutGlobalUser() {
+  const response = await fetch(API_LOGOUT, {
+    method: 'POST',
+    credentials: 'include',
+    cache: 'no-store'
+  });
+  const data = await response.json().catch(() => ({}));
+
+  if (response.status !== 401 && (!response.ok || data.success !== true)) {
+    throw new Error(data.message || `Não foi possível terminar a sessão (HTTP ${response.status}).`);
+  }
+
+  await clearGlobalUser();
+  if (typeof window !== 'undefined') {
+    window.localStorage.removeItem(WELCOME_STORAGE_KEY);
+  }
+}

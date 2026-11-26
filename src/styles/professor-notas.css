@@ -1,0 +1,740 @@
+.teacher-grades-page {
+  --grades-accent: #0284c7;
+  --grades-accent-dark: #0369a1;
+  --grades-text: #0f172a;
+  --grades-muted: #64748b;
+  --grades-border: #e2e8f0;
+  --grades-soft: #f8fafc;
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  color: var(--grades-text);
+}
+
+.teacher-grades-feedback {
+  margin: 0;
+  border: 1px solid;
+  border-radius: 9px;
+  padding: 11px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.teacher-grades-feedback.is-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.teacher-grades-feedback.is-success {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.teacher-grades-context,
+.teacher-grades-panel,
+.teacher-grades-excel {
+  min-width: 0;
+  border: 1px solid var(--grades-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.teacher-grades-context {
+  padding: 18px 20px 20px;
+}
+
+.teacher-grades-context-heading,
+.teacher-grades-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.teacher-grades-context-heading {
+  margin-bottom: 16px;
+}
+
+.teacher-grades-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--grades-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.teacher-grades-context-heading h2,
+.teacher-grades-panel-heading h2,
+.teacher-grades-excel-heading h2 {
+  margin: 0;
+  color: var(--grades-text);
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.teacher-grades-count {
+  flex-shrink: 0;
+  border: 1px solid #bae6fd;
+  border-radius: 999px;
+  background: #f0f9ff;
+  color: #075985;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 11px;
+}
+
+.teacher-grades-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.teacher-grades-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.teacher-grades-field label {
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.teacher-grades-field select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 13px;
+  padding: 0 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.teacher-grades-field select:focus {
+  border-color: var(--grades-accent);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.teacher-grades-tabs {
+  display: flex;
+  min-width: 0;
+  gap: 8px;
+  border-bottom: 1px solid var(--grades-border);
+}
+
+.teacher-grades-tab {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  padding: 10px 14px 12px;
+  text-align: left;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.teacher-grades-tab > svg {
+  flex: 0 0 auto;
+  color: #94a3b8;
+  font-size: 17px;
+}
+
+.teacher-grades-tab > span {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.teacher-grades-tab strong {
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.teacher-grades-tab small {
+  color: var(--grades-muted);
+  font-size: 11px;
+}
+
+.teacher-grades-tab:hover {
+  color: var(--grades-accent-dark);
+}
+
+.teacher-grades-tab.is-active {
+  border-bottom-color: var(--grades-accent);
+  color: var(--grades-accent-dark);
+}
+
+.teacher-grades-tab.is-active > svg {
+  color: var(--grades-accent);
+}
+
+.teacher-grades-panel {
+  overflow: hidden;
+}
+
+.teacher-grades-panel-heading {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--grades-border);
+}
+
+.teacher-grades-panel-heading p,
+.teacher-grades-excel-heading p {
+  margin: 5px 0 0;
+  color: var(--grades-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.teacher-grades-save,
+.teacher-grades-excel-button {
+  display: inline-flex;
+  min-height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--grades-accent);
+  box-shadow: 0 2px 4px rgba(2, 132, 199, 0.15);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 14px;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.teacher-grades-save:hover:not(:disabled),
+.teacher-grades-excel-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--grades-accent-dark);
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+}
+
+.teacher-grades-save:disabled,
+.teacher-grades-excel-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.teacher-grades-table-scroll {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  contain: layout;
+}
+
+.teacher-grades-table {
+  width: 100%;
+  min-width: 1080px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+
+.teacher-grades-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--grades-border);
+  background: #f8fafc;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  padding: 12px 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.teacher-grades-table th:first-child {
+  min-width: 250px;
+  text-align: left;
+}
+
+.teacher-grades-table th:last-child {
+  min-width: 220px;
+  text-align: left;
+}
+
+.teacher-grades-table td {
+  border-bottom: 1px solid #f1f5f9;
+  background: #fff;
+  color: #334155;
+  padding: 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.teacher-grades-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.teacher-grades-table tbody tr:hover td {
+  background: #f8fbff;
+}
+
+.teacher-grades-student {
+  display: flex;
+  min-width: 220px;
+  align-items: center;
+  gap: 10px;
+  text-align: left !important;
+}
+
+.teacher-grades-avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 1px solid #bae6fd;
+  border-radius: 50%;
+  background: #f0f9ff;
+  color: #0369a1;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.teacher-grades-student > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.teacher-grades-student strong {
+  overflow: hidden;
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teacher-grades-student small,
+.teacher-grades-review small {
+  color: var(--grades-muted);
+  font-size: 10px;
+}
+
+.teacher-grades-score-input {
+  width: 62px;
+  height: 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.teacher-grades-score-input.is-final {
+  width: 76px;
+}
+
+.teacher-grades-score-input:focus {
+  border-color: var(--grades-accent);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.teacher-grades-average {
+  display: inline-flex;
+  min-width: 48px;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.teacher-grades-average.is-mac {
+  background: #eff6ff;
+  color: #0369a1;
+}
+
+.teacher-grades-average.is-mf {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.teacher-grades-review {
+  min-width: 220px;
+  text-align: left !important;
+}
+
+.teacher-grades-review small {
+  display: block;
+  margin-top: 5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.teacher-grade-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 9px;
+}
+
+.teacher-grade-status.is-aprovado {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.teacher-grade-status.is-rejeitado {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.teacher-grade-status.is-pendente {
+  background: #fef3c7;
+  color: #a16207;
+}
+
+.teacher-grade-status.is-unsubmitted {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.teacher-grades-state {
+  display: grid;
+  min-height: 190px;
+  place-content: center;
+  gap: 8px;
+  color: var(--grades-muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 24px;
+}
+
+.teacher-grades-state.is-empty > svg {
+  justify-self: center;
+  color: #94a3b8;
+  font-size: 26px;
+  margin-bottom: 3px;
+}
+
+.teacher-grades-state.is-empty strong {
+  color: #334155;
+  font-size: 14px;
+}
+
+.teacher-grades-excel {
+  padding: 20px;
+}
+
+.teacher-grades-excel-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.teacher-grades-excel-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: 11px;
+  background: #ecfdf5;
+  color: #15803d;
+  font-size: 21px;
+}
+
+.teacher-grades-excel-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.teacher-grades-excel-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--grades-border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 18px;
+}
+
+.teacher-grades-step-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.teacher-grades-step-icon.is-download {
+  background: #eff6ff;
+  color: var(--grades-accent);
+}
+
+.teacher-grades-step-icon.is-upload {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.teacher-grades-step-label {
+  color: var(--grades-muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.teacher-grades-excel-card h3 {
+  margin: 5px 0 6px;
+  color: var(--grades-text);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.teacher-grades-excel-card > p {
+  margin: 0 0 12px;
+  color: var(--grades-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.teacher-grades-excel-card ul {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 16px;
+  padding-left: 18px;
+  color: #475569;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.teacher-grades-excel-button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.teacher-grades-excel-button.is-upload {
+  background: #15803d;
+  box-shadow: 0 2px 4px rgba(21, 128, 61, 0.15);
+}
+
+.teacher-grades-excel-button.is-upload:hover:not(:disabled) {
+  background: #166534;
+  box-shadow: 0 4px 10px rgba(21, 128, 61, 0.2);
+}
+
+.teacher-grades-upload-form {
+  display: grid;
+  width: 100%;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.teacher-grades-file-picker {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 68px;
+  align-items: center;
+  gap: 11px;
+  border: 1px dashed #94a3b8;
+  border-radius: 9px;
+  background: var(--grades-soft);
+  cursor: pointer;
+  padding: 11px 13px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.teacher-grades-file-picker:hover,
+.teacher-grades-file-picker:focus-within {
+  border-color: var(--grades-accent);
+  background: #f0f9ff;
+}
+
+.teacher-grades-file-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--grades-accent);
+  font-size: 16px;
+}
+
+.teacher-grades-file-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.teacher-grades-file-copy strong {
+  overflow: hidden;
+  color: #334155;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teacher-grades-file-copy small {
+  color: var(--grades-muted);
+  font-size: 10px;
+}
+
+.teacher-grades-file-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.teacher-dashboard-shell:has(.teacher-grades-page) .teacher-welcome-actions .teacher-btn-action {
+  border-radius: 8px;
+  box-shadow: none;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .teacher-grades-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .teacher-dashboard-shell:has(.teacher-grades-page),
+  .teacher-dashboard-shell:has(.teacher-grades-page) .teacher-welcome-panel {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .teacher-dashboard-shell:has(.teacher-grades-page) .teacher-welcome-panel {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .teacher-dashboard-shell:has(.teacher-grades-page) .teacher-welcome-copy {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  .teacher-dashboard-shell:has(.teacher-grades-page) .teacher-welcome-copy h1 {
+    font-size: clamp(16px, 4.7vw, 20px);
+    overflow-wrap: anywhere;
+  }
+
+  .teacher-dashboard-shell:has(.teacher-grades-page) .teacher-welcome-description {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .teacher-dashboard-shell:has(.teacher-grades-page) .teacher-welcome-actions {
+    width: 100%;
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .teacher-dashboard-shell:has(.teacher-grades-page) .teacher-welcome-actions .teacher-btn-action {
+    white-space: normal;
+  }
+
+  .teacher-grades-page {
+    gap: 12px;
+  }
+
+  .teacher-grades-context,
+  .teacher-grades-excel {
+    padding: 15px;
+  }
+
+  .teacher-grades-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .teacher-grades-save {
+    width: 100%;
+  }
+
+  .teacher-grades-excel-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .teacher-grades-excel-card {
+    padding: 15px;
+  }
+
+  .teacher-grades-tab {
+    flex: 1 1 0;
+    gap: 7px;
+    padding-inline: 8px;
+  }
+
+  .teacher-grades-tab strong {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .teacher-grades-context {
+    padding: 13px;
+  }
+
+  .teacher-grades-context-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .teacher-grades-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .teacher-grades-tabs {
+    gap: 0;
+  }
+
+  .teacher-grades-tab {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .teacher-grades-tab small {
+    display: none;
+  }
+}
