@@ -13,7 +13,6 @@ import '@/styles/welcome-screen.css';
 
 const WELCOME_STORAGE_KEY = 'futurese-welcome-seen';
 const WELCOME_CHANGE_EVENT = 'futurese-welcome-change';
-const TENANT_API_BASE = 'https://api.futurese.audicontabissau.gw';
 
 function subscribeToHydration() {
   return () => {};
@@ -77,7 +76,7 @@ export default function HomePage() {
 
     async function resolverSubdominio() {
       try {
-        const response = await fetch(`${TENANT_API_BASE}/api/v1/tenant`, { cache: 'no-store' });
+        const response = await fetch(`https://api.futurese.audicontabissau.gw/api/v1/tenant`, { cache: 'no-store' });
         const data = await response.json().catch(() => ({}));
         const subdomain = data.data?.subdomain;
         if (
