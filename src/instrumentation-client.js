@@ -1,8 +1,6 @@
 import { API_BASE } from '@/utils/api-base';
 const REPORT_URL = `${API_BASE}/api/v1/owner/support/errors/report`;
-const API_ORIGIN = process.env.NODE_ENV === 'production'
-  ? window.location.origin
-  : new URL(API_BASE, window.location.origin).origin;
+const API_ORIGIN = new URL(API_BASE, window.location.origin).origin;
 const REPORT_PATH = new URL(REPORT_URL, window.location.origin).pathname;
 const RECENT_ERRORS = new Map();
 const DEDUPE_WINDOW_MS = 60_000;
@@ -54,8 +52,8 @@ window.fetch = async (input, init) => {
     return fetchOriginal(input, init);
   }
 
-  if (process.env.NODE_ENV === 'production' && url.pathname.startsWith('/api/')) {
-    url = new URL(`${url.pathname}${url.search}`, window.location.origin);
+  if (process.env.NODE_ENV === 'production' && url.origin === window.location.origin && url.pathname.startsWith('/api/')) {
+    url = new URL(`${url.pathname}${url.search}`, API_BASE);
     fetchInput = input instanceof Request ? new Request(url, input) : url.toString();
   }
 
