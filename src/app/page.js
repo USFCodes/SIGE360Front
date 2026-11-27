@@ -13,7 +13,7 @@ import '@/styles/welcome-screen.css';
 
 const WELCOME_STORAGE_KEY = 'futurese-welcome-seen';
 const WELCOME_CHANGE_EVENT = 'futurese-welcome-change';
-const TENANT_API_BASE = API_BASE;
+const TENANT_API_BASE = 'https://api.futurese.audicontabissau.gw';
 
 function subscribeToHydration() {
   return () => {};
